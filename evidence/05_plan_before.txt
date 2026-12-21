@@ -1,0 +1,32 @@
+--- run 1 (BEFORE indexes) ---
+-------------------------------------------------------------------------------------------------------
+ Seq Scan on bookings  (cost=0.00..254.39 rows=77 width=20) (actual time=0.015..0.487 rows=77 loops=1)
+   Filter: ((check_in_date >= '2024-06-01'::date) AND (check_in_date <= '2024-06-07'::date))
+   Rows Removed by Filter: 9949
+   Buffers: shared hit=104
+ Planning:
+   Buffers: shared hit=32
+ Planning Time: 0.193 ms
+ Execution Time: 0.499 ms
+(8 rows)
+
+--- run 2 (BEFORE indexes) ---
+-------------------------------------------------------------------------------------------------------
+ Seq Scan on bookings  (cost=0.00..254.39 rows=77 width=20) (actual time=0.014..0.495 rows=77 loops=1)
+   Filter: ((check_in_date >= '2024-06-01'::date) AND (check_in_date <= '2024-06-07'::date))
+   Rows Removed by Filter: 9949
+   Buffers: shared hit=104
+ Planning Time: 0.036 ms
+ Execution Time: 0.503 ms
+(6 rows)
+
+--- run 3 (BEFORE indexes) ---
+-------------------------------------------------------------------------------------------------------
+ Seq Scan on bookings  (cost=0.00..254.39 rows=77 width=20) (actual time=0.012..0.476 rows=77 loops=1)
+   Filter: ((check_in_date >= '2024-06-01'::date) AND (check_in_date <= '2024-06-07'::date))
+   Rows Removed by Filter: 9949
+   Buffers: shared hit=104
+ Planning Time: 0.027 ms
+ Execution Time: 0.483 ms
+(6 rows)
+

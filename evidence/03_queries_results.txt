@@ -1,0 +1,167 @@
+=== Query 1 ===
+ booking_id | check_in_date | nightly_rate 
+------------+---------------+--------------
+          4 | 2026-02-14    |     11500.00
+         12 | 2026-06-10    |     11500.00
+          3 | 2026-02-05    |      7200.00
+          8 | 2026-04-02    |      6480.00
+         10 | 2026-05-15    |      5200.00
+(5 rows)
+
+
+=== Query 2 ===
+    full_name     
+------------------
+ Anna Petrova
+ Elena Smirnova
+ Maria Volkova
+ Natalia Fedorova
+ Olga Ivanova
+(5 rows)
+
+
+=== Query 3 ===
+ payment_id | booking_id |  amount  | payment_status 
+------------+------------+----------+----------------
+          1 |          1 | 10500.00 | paid
+          2 |          2 | 10000.00 | paid
+          3 |          2 |  9200.00 | paid
+          4 |          3 | 21600.00 | paid
+          5 |          4 | 23000.00 | paid
+          6 |          5 | 14000.00 | paid
+          7 |          6 |  9600.00 | paid
+          8 |          8 | 20000.00 | paid
+          9 |          8 | 25360.00 | paid
+         10 |          9 | 37500.00 | paid
+         11 |         10 | 15600.00 | paid
+         12 |         11 |  7600.00 | paid
+         13 |         12 | 46000.00 | paid
+         14 |         13 | 10400.00 | paid
+         15 |         14 | 36000.00 | paid
+         16 |         15 |  7600.00 | paid
+         17 |         17 | 34500.00 | paid
+         18 |         18 | 21600.00 | paid
+         19 |         19 | 31050.00 | paid
+         20 |         20 |  7000.00 | paid
+         21 |         21 | 14400.00 | paid
+         22 |         22 | 10000.00 | paid
+         24 |         23 | 15000.00 | paid
+         27 |         25 |  3000.00 | paid
+         23 |         22 | 18800.00 | pending
+         25 |         23 | 31000.00 | pending
+         26 |         24 | 14400.00 | pending
+(27 rows)
+
+
+=== Query 4 ===
+ booking_id |    guest_name    | room_number | room_type | check_in_date | check_out_date |   status    
+------------+------------------+-------------+-----------+---------------+----------------+-------------
+          1 | Anna Petrova     | 101         | Standard  | 2026-01-10    | 2026-01-13     | checked_out
+          2 | Ivan Sokolov     | 103         | Comfort   | 2026-01-20    | 2026-01-24     | checked_out
+          3 | Maria Volkova    | 203         | Deluxe    | 2026-02-05    | 2026-02-08     | checked_out
+          4 | Dmitry Orlov     | 302         | Suite     | 2026-02-14    | 2026-02-16     | checked_out
+         26 | Sergey Kuznetsov | 304         | Suite     | 2026-02-25    | 2026-02-28     | cancelled
+          5 | Elena Smirnova   | 102         | Standard  | 2026-03-01    | 2026-03-05     | checked_out
+          6 | Anna Petrova     | 104         | Comfort   | 2026-03-10    | 2026-03-12     | checked_out
+          7 | Sergey Kuznetsov | 201         | Standard  | 2026-03-20    | 2026-03-22     | cancelled
+          8 | Olga Ivanova     | 301         | Deluxe    | 2026-04-02    | 2026-04-09     | checked_out
+          9 | Pavel Morozov    | 303         | Suite     | 2026-05-01    | 2026-05-04     | checked_out
+         10 | Ivan Sokolov     | 202         | Comfort   | 2026-05-15    | 2026-05-18     | checked_out
+         11 | Maria Volkova    | 101         | Standard  | 2026-06-01    | 2026-06-03     | checked_out
+         12 | Natalia Fedorova | 304         | Suite     | 2026-06-10    | 2026-06-14     | checked_out
+         13 | Olga Ivanova     | 103         | Comfort   | 2026-07-05    | 2026-07-07     | checked_out
+         14 | Elena Smirnova   | 203         | Deluxe    | 2026-07-20    | 2026-07-25     | checked_out
+         15 | Anna Petrova     | 102         | Standard  | 2026-08-08    | 2026-08-10     | checked_out
+         16 | Pavel Morozov    | 104         | Comfort   | 2026-08-15    | 2026-08-16     | cancelled
+         17 | Ivan Sokolov     | 302         | Suite     | 2026-09-01    | 2026-09-04     | checked_out
+         18 | Maria Volkova    | 301         | Deluxe    | 2026-09-18    | 2026-09-21     | checked_out
+         19 | Elena Smirnova   | 303         | Suite     | 2026-10-02    | 2026-10-05     | checked_out
+         20 | Natalia Fedorova | 201         | Standard  | 2026-10-12    | 2026-10-14     | checked_out
+         21 | Olga Ivanova     | 202         | Comfort   | 2026-11-03    | 2026-11-06     | checked_out
+         22 | Anna Petrova     | 301         | Deluxe    | 2026-12-05    | 2026-12-09     | checked_in
+         25 | Ivan Sokolov     | 101         | Standard  | 2026-12-12    | 2026-12-15     | confirmed
+         23 | Pavel Morozov    | 302         | Suite     | 2026-12-20    | 2026-12-24     | confirmed
+         24 | Dmitry Orlov     | 103         | Comfort   | 2026-12-28    | 2026-12-31     | confirmed
+(26 rows)
+
+
+=== Query 5 ===
+ guest_id |   guest_name   |           email            
+----------+----------------+----------------------------
+       10 | Alexey Nikitin | alexey.nikitin@example.com
+(1 row)
+
+
+=== Query 6 ===
+    guest_name    | stays_count | total_stay_amount | avg_nightly_rate 
+------------------+-------------+-------------------+------------------
+ Pavel Morozov    |           2 |          83500.00 |         12000.00
+ Elena Smirnova   |           3 |          81050.00 |          7016.67
+ Ivan Sokolov     |           4 |          79800.00 |          6250.00
+ Olga Ivanova     |           3 |          70160.00 |          5493.33
+ Anna Petrova     |           4 |          56500.00 |          4825.00
+ Natalia Fedorova |           2 |          53000.00 |          7500.00
+ Maria Volkova    |           3 |          50800.00 |          6066.67
+ Dmitry Orlov     |           2 |          37400.00 |          8150.00
+(8 rows)
+
+
+=== Query 7 ===
+ guest_id |    guest_name    | stays_count 
+----------+------------------+-------------
+        1 | Anna Petrova     |           4
+        2 | Ivan Sokolov     |           4
+        5 | Elena Smirnova   |           3
+        3 | Maria Volkova    |           3
+        7 | Olga Ivanova     |           3
+        4 | Dmitry Orlov     |           2
+        9 | Natalia Fedorova |           2
+        8 | Pavel Morozov    |           2
+(8 rows)
+
+
+=== Query 8 ===
+ room_type_id | type_name | base_price 
+--------------+-----------+------------
+            5 | Penthouse |   22000.00
+            4 | Suite     |   11500.00
+(2 rows)
+
+
+=== Query 9 ===
+ type_name |  revenue  
+-----------+-----------
+ Suite     | 218050.00
+ Deluxe    | 153360.00
+(2 rows)
+
+
+=== Query 10 ===
+    guest_name    | booking_id | check_in_date | stay_number 
+------------------+------------+---------------+-------------
+ Anna Petrova     |          1 | 2026-01-10    |           1
+ Anna Petrova     |          6 | 2026-03-10    |           2
+ Anna Petrova     |         15 | 2026-08-08    |           3
+ Anna Petrova     |         22 | 2026-12-05    |           4
+ Dmitry Orlov     |          4 | 2026-02-14    |           1
+ Dmitry Orlov     |         24 | 2026-12-28    |           2
+ Elena Smirnova   |          5 | 2026-03-01    |           1
+ Elena Smirnova   |         14 | 2026-07-20    |           2
+ Elena Smirnova   |         19 | 2026-10-02    |           3
+ Ivan Sokolov     |          2 | 2026-01-20    |           1
+ Ivan Sokolov     |         10 | 2026-05-15    |           2
+ Ivan Sokolov     |         17 | 2026-09-01    |           3
+ Ivan Sokolov     |         25 | 2026-12-12    |           4
+ Maria Volkova    |          3 | 2026-02-05    |           1
+ Maria Volkova    |         11 | 2026-06-01    |           2
+ Maria Volkova    |         18 | 2026-09-18    |           3
+ Natalia Fedorova |         12 | 2026-06-10    |           1
+ Natalia Fedorova |         20 | 2026-10-12    |           2
+ Olga Ivanova     |          8 | 2026-04-02    |           1
+ Olga Ivanova     |         13 | 2026-07-05    |           2
+ Olga Ivanova     |         21 | 2026-11-03    |           3
+ Pavel Morozov    |          9 | 2026-05-01    |           1
+ Pavel Morozov    |         23 | 2026-12-20    |           2
+(23 rows)
+
+

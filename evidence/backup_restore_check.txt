@@ -1,0 +1,46 @@
+=== Backup: pg_dump -Fc mint_hotel -> backup.dump ===
+File size (bytes): 13842
+=== Restore: createdb mint_hotel_restore; pg_restore (exit code 0) ===
+
+
+=== Tables in restored database ===
+           List of relations
+ Schema |    Name    | Type  |  Owner   
+--------+------------+-------+----------
+ public | bookings   | table | postgres
+ public | guests     | table | postgres
+ public | payments   | table | postgres
+ public | room_types | table | postgres
+ public | rooms      | table | postgres
+(5 rows)
+
+
+=== Row counts: restored database ===
+ table_name | rows 
+------------+------
+ room_types |    5
+ rooms      |   12
+ guests     |   10
+ bookings   |   26
+ payments   |   27
+(5 rows)
+
+
+=== Row counts: main database mint_hotel ===
+ table_name | rows 
+------------+------
+ room_types |    5
+ rooms      |   12
+ guests     |   10
+ bookings   |   26
+ payments   |   27
+(5 rows)
+
+
+=== Spot check after restore (payment 23 changed in 04_checks.sql) ===
+ payment_id |       paid_at       
+------------+---------------------
+         23 | 2026-12-05 14:20:00
+(1 row)
+
+

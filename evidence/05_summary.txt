@@ -1,0 +1,13 @@
+Index experiment (05_indexes.sql, test copy mint_hotel_test, 10026 rows in bookings, query returns 77 rows)
+Query: SELECT ... FROM bookings WHERE check_in_date BETWEEN '2024-06-01' AND '2024-06-07'
+
+BEFORE indexes, run 1: Execution Time 0.499 ms; plan: Seq Scan on bookings
+BEFORE indexes, run 2: Execution Time 0.503 ms; plan: Seq Scan on bookings
+BEFORE indexes, run 3: Execution Time 0.483 ms; plan: Seq Scan on bookings
+AFTER  indexes, run 1: Execution Time 0.052 ms; plan: Bitmap Heap Scan on bookings
+AFTER  indexes, run 2: Execution Time 0.031 ms; plan: Bitmap Heap Scan on bookings
+AFTER  indexes, run 3: Execution Time 0.030 ms; plan: Bitmap Heap Scan on bookings
+
+Median BEFORE indexes: 0.499 ms
+Median AFTER indexes:  0.031 ms
+Ratio before/after: 16.1

@@ -1,0 +1,57 @@
+=== 04_checks.sql, normal run (no errors expected) ===
+ room_id | room_number | floor_number | is_active 
+---------+-------------+--------------+-----------
+(0 rows)
+
+ rooms_total 
+-------------
+          12
+(1 row)
+
+BEGIN
+INSERT 0 1
+ room_id | room_number | floor_number | is_active 
+---------+-------------+--------------+-----------
+      13 | 999         |            9 | t
+(1 row)
+
+UPDATE 1
+ room_id | room_number | floor_number | is_active 
+---------+-------------+--------------+-----------
+      13 | 999         |           10 | f
+(1 row)
+
+DELETE 1
+ rooms_total 
+-------------
+          12
+(1 row)
+
+ROLLBACK
+ room_id | room_number | floor_number | is_active 
+---------+-------------+--------------+-----------
+(0 rows)
+
+ rooms_total 
+-------------
+          12
+(1 row)
+
+ payment_id | booking_id |  amount  | paid_at 
+------------+------------+----------+---------
+         23 |         22 | 18800.00 | 
+(1 row)
+
+BEGIN
+UPDATE 1
+ payment_id | booking_id |  amount  |       paid_at       
+------------+------------+----------+---------------------
+         23 |         22 | 18800.00 | 2026-12-05 14:20:00
+(1 row)
+
+COMMIT
+ payment_id | booking_id |  amount  |       paid_at       
+------------+------------+----------+---------------------
+         23 |         22 | 18800.00 | 2026-12-05 14:20:00
+(1 row)
+

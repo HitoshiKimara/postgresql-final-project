@@ -1,0 +1,12 @@
+Constraint checks from 04_checks.sql, each statement run on its own (ON_ERROR_STOP).
+
+=== 3.1 CHECK constraint: a negative price must be rejected (psql exit code 1) ===
+Statement: INSERT INTO room_types (type_name, max_guests, base_price, description) VALUES ('Broken Type', 2, -100.00, 'negative price test');
+ERROR:  new row for relation "room_types" violates check constraint "room_types_base_price_check"
+DETAIL:  Failing row contains (7, Broken Type, 2, -100.00, negative price test).
+
+=== 3.2 FOREIGN KEY constraint: guest 9999 does not exist (psql exit code 1) ===
+Statement: INSERT INTO bookings (guest_id, room_id, check_in_date, check_out_date, nightly_rate, guests_count) VALUES (9999, 1, DATE '2027-01-10', DATE '2027-01-12', 3500.00, 1);
+ERROR:  insert or update on table "bookings" violates foreign key constraint "bookings_guest_id_fkey"
+DETAIL:  Key (guest_id)=(9999) is not present in table "guests".
+
